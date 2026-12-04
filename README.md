@@ -23,6 +23,3 @@ chmod 755 $PREFIX/bin/win10
 
 echo -e "Your VNC Server IP is:\e[1;96m 127.0.0.1:1"
 qemu-system-x86_64 -m $ram -cdrom storage/downloads/win10.iso -vnc 127.0.0.1:1 & pid=$!
-
-
-Enjoy
