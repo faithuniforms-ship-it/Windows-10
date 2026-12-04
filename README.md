@@ -1,4 +1,28 @@
-Run
-pkg install xfce4 xfce4-goodies xfce4-whiskermenu-plugin xfce4-terminal -y
-Start
-startserver
+#!/data/data/com.termux/files/usr/bin/bash
+
+cd $HOME
+
+termux-wake-lock
+termux-setup-storage
+pkg install root-repo x11-repo axel qemu-utils qemu-system-aarch64 qemu-system-x86-64 -y
+clear
+
+# Download file
+axel -o win10.iso https://github.com/xiv3r/termux-windows-10/releases/download/iso/win10.iso
+cp win10.iso storage/downloads
+
+# Set qemu configuration
+read -p "Allocate Size Of RAM ex: 2GB is = 2048 : " ram
+echo "[*] VNC Server Is Running..."
+
+cat > $PREFIX/bin/win10 << EOF
+#!/data/data/com.termux/files/usr/bin/bash
+qemu-system-x86_64 -m $ram -cdrom storage/downloads/win10.iso -vnc 127.0.0.1:1 & pid=$!
+EOF
+chmod 755 $PREFIX/bin/win10
+
+echo -e "Your VNC Server IP is:\e[1;96m 127.0.0.1:1"
+qemu-system-x86_64 -m $ram -cdrom storage/downloads/win10.iso -vnc 127.0.0.1:1 & pid=$!
+
+
+Enjoy
